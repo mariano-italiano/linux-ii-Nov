@@ -1,0 +1,348 @@
+cd /lib/systemd/system
+ls -la 
+ls -la runlevel*
+ls -l runlevel*.target
+systemctl get-default 
+systemctl set-default multi-user.target  
+systemctl set-default graphical.target 
+systemctl isolate multi-user.target 
+systemctl isolate graphical.target 
+systemctl list-units 
+systemctl list-units --type target 
+systemctl list-units --type service
+systemctl list-units --type service --state=running 
+sudo dnf remove docker                   docker-client                   docker-client-latest                   docker-common                   docker-latest                   docker-latest-logrotate                   docker-logrotate                   docker-engine                   podman                   runc
+sudo dnf -y install dnf-plugins-core
+sudo dnf config-manager --add-repo https://download.docker.com/linux/alma/docker-ce.repo
+sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker 
+systemctl status docker.service
+cp /lib/systemd/system/sshd.service  /etc/systemd/system/web1.service
+vi /etc/systemd/system/web1.service
+docker ps
+docker run -d --name webserver -p 80:80 nginx
+docker ps 
+docker stop webserver 
+which docker
+vi /etc/systemd/system/web1.service
+docker start --help 
+vi /etc/systemd/system/web1.service
+docker stop --help
+vi /etc/systemd/system/web1.service
+docker ps
+systemctl daemon-reload 
+systemctl status web1.service 
+systemctl start web1.service 
+systemctl status web1.service 
+systemctl stop web1.service 
+systemctl status web1.service 
+vi /etc/systemd/system/web1.service
+systemctl daemon-reload 
+systemctl start web1.service 
+systemctl status web1.service 
+systemctl stop web1.service 
+systemctl status web1.service 
+vi /etc/systemd/system/web1.service
+systemctl daemon-reload 
+systemctl start web1.service 
+systemctl status web1.service 
+systemctl reload web1.service 
+systemctl status web1.service 
+vi /etc/systemd/system/web1.service
+systemctl daemon-reload 
+systemctl start web1.service 
+systemctl status web1.service 
+systemctl enable web1.service 
+systemctl status web1.service 
+systemctl stop web1.service 
+systemctl enable --now web1.service 
+systemctl status web1.service 
+systemctl disable --now web1.service 
+systemctl status web1.service 
+cp /etc/systemd/system/web1.service ~/linux-ii-Nov/
+cd ~/linux-ii-Nov/
+ls -la
+atq
+systemctl status chronyd
+vi /etc/chrony.conf 
+chronyc sources
+chronyc sources -v
+date
+timedatectl 
+timedatectl set-timezone US/Pacific 
+timedatectl 
+timedatectl set-timezone Europe/London 
+timedatectl 
+timedatectl set-timezone Europe/London 
+timedatectl set-timezone Europe/Warsaw 
+timedatectl set-ntp 
+timedatectl set-ntp false
+timedatectl 
+timedatectl set-ntp true
+vi /etc/chrony.conf 
+systemctl restart chrony
+systemctl restart chronyd
+chronyc sources 
+chronyc sources -v
+chronyc tracking 
+chronyc sources -v
+date
+ls -la /
+cd
+pwd
+ls -lia /tmp/restore-test/ 
+cd /tmp/
+touch plik1 
+ls -lai plik1 
+cat /proc/filesystems 
+cat /proc/filesystems | grep -v nodev
+df -hT
+ls -la 
+ls -al plik1 
+touch  plik2
+ls -ial plik*
+ln -s plik1 softlink 
+ls -la softlink 
+vi plik1
+cat plik1
+cat softlink 
+rm plik1
+ls -la softlink 
+vi softlink 
+ls -la softlink 
+cat plik1
+ls -lai softlink pli1
+ls -lai softlink plik1
+ln plik2 hardlink
+ls -la plik2 hardlink
+ls -lia plik2 hardlink
+vi hardlink 
+vi plik2
+vi hardlink 
+rm plik2
+vi hardlink 
+cd
+cat /proc/partitions 
+lsblk 
+fdisk /dev/sdb
+lsblk 
+fdisk /dev/sdb
+lsblk 
+fdisk /dev/sdb
+lsblk 
+gdisk /dev/sdc
+gdisk /dev/sdb
+gdisk /dev/sdc
+mkfs.ext4 /dev/sdb1
+lsblk
+blkid 
+mkfs.xfs /dev/sdc1
+blkid 
+mkdir /xfs-part /ext4-part
+mount /dev/sdb1 /ext4-part 
+mount /dev/sdc1 /xfs-part/
+df -hT
+vi /etc/fstab 
+blkid | grep -e sdb -e sdc | awk '{print $2}'
+vi /etc/fstab 
+df -hT
+umount /ext4-part /xfs-part 
+df -hT
+mount -a
+df -hT
+systemctl daemon-reload 
+mount -a
+df -hT
+mount 
+mount | grep -e sdc -e sdb
+cd /xfs-part/
+vi scripp.sh
+vi script.sh
+chmod +x script.sh
+./script.sh 
+mount -o remount,defaults /xfs-part/
+mount | grep -e sdc -e sdb
+mount -o remount,exec /xfs-part/
+mount | grep -e sdc -e sdb
+./script.sh 
+cd ../ext4-part/
+touch plik1
+mount -o remount,rw /ext4-part/
+touch plik1
+man fstab
+cd
+pvs
+vgs
+lvs
+df -hT
+vi /etc/fstab 
+umount /xfs-part /ext4-part 
+fdisk /dev/sdb
+gdisk /dev/sdc
+wipefs --help 
+wipefs -a /dev/sdb
+wipefs -a /dev/sdc
+pvcreate /dev/sdb 
+pvs
+vgcreate /dev/sdb vg1
+vgcreate vg1 /dev/sdb
+pvs
+vgs
+pvs
+vgs
+lvs
+pvdisplay 
+vgdisplay 
+lvcreate --help
+lvcreate -L 2G -n lv1 vg1 
+vgs
+lvs
+cd /dev
+ls -la 
+cd vg1
+ls -la 
+cd ../dm-0
+cd ../mapper/
+ls -la
+cd
+mkfs.xfs /dev/mapper/vg1-lv1 
+mkdir /lvm
+mount /dev/vg1/lv1 /lvm 
+df -hT
+blkid 
+cd /lvm
+ls -la
+dd if=/dev/urandom of=bigfile1 count=800 bs=1M 
+df -hT
+dd if=/dev/urandom of=bigfile2 count=800 bs=1M 
+df -hT
+dd if=/dev/urandom of=bigfile3 count=400 bs=1M 
+df -hT
+lvs
+vgs
+lvextend --help 
+lvextend -L +2G -n lv1 vg1 
+lvextend -L +2G /dev/vg1/lv1 
+df -hT
+xfs_growfs /lvm 
+df -hT
+dd if=/dev/urandom of=bigfile4 count=1500 bs=1M 
+df -hT
+lvextend -L +2G -r /dev/vg1/lv1 
+df -hT
+dd if=/dev/urandom of=bigfile5 count=2200 bs=1M 
+df -hT
+vgs
+pvcreate /dev/sdc 
+vgextend --help 
+vgextend vg1 /dev/sdc 
+vgs
+pvs
+vgs
+ls -al 
+rm bigfile*
+ls -la 
+df -h
+cd
+dnf provides xfsdump
+dnf install xfsdump 
+xfsdump -f /tmp/lvm.dump /lvm 
+ls -alh /tmp/lvm.dump 
+lvs
+umount /lvm
+lvremove --help
+lvremove vg1/lv1 
+vgs
+lvcreate -L 3G -n lv1 vg1
+mkfs.xfs /dev/mapper/vg1-lv1 
+mount /dev/mapper/vg1-lv1 /lvm
+df -h
+xfsrestore -f /tmp/lvm.dump /lvm 
+cd /lvm
+ls -la 
+cd
+df -h
+lvs
+lvcreate -L 3G --snapshot --name lv1-snap /dev/vg1/lv1 
+lvs
+rm -rf /lvm/bigfile5 
+lvs
+ls -la /lvm 
+lvs
+lvconvert --help 
+lvs
+lvconvert --merge /dev/vg1/lv1 
+lvs
+lvconvert --merge /dev/vg1/lv1-snap
+lvs
+umount /lvm 
+lvchange --refresh ; lvs 
+lvchange --refresh vg1/lv1
+lvs
+mount /dev/vg1/lv1 /lvm
+cd /lvm
+ls -la 
+cd
+lvcreate -L 3G --snapshot --name lv1-snap /dev/vg1/lv1 
+lvs
+rm /lvm/bigfile5 
+umount /lvm
+lvconvert --merge /dev/vg1/lv1-snap; lvs
+mount /dev/vg1/lv1 /lvm
+cd /;vm
+cd /lvm
+ls -la 
+lvcreate --help 
+swap -s
+swapon -s
+swapoff -a 
+swapon -s
+swapon -a
+swapon -s
+ls -la 
+mkswap /lvm/bigfile5 
+swapon -s
+swapon /lvm/bigfile5
+swapon -s
+free -h
+swapoff -a
+swapon -s
+free -h
+lsmod | grep dm_crypt
+modprobe dm_crypt
+lsmod | grep dm_crypt
+cryptsetup --version
+lsblk
+cryptsetup -y luksFormat /dev/sdc 
+cryptsetup luksOpen /dev/sdc my-secure-partition
+ls -la /dev/mapper/my-secure-partition 
+mkfs.xfs /dev/mapper/my-secure-partition 
+mkdir /secure-data
+mount /dev/mapper/my-secure-partition /secure-data 
+df -h
+cd /secure-data/
+ls -al 
+toucj tajny1 tajny2 ; mkdir fajne-wszystko 
+ls -la 
+touch tajny1 tajny2 ; mkdir fajne-wszystko 
+ls -la 
+cd 
+cd /secure-data/
+umount /secure-data 
+cd 
+umount /secure-data 
+cryptsetup luksClose /dev/mapper/my-secure-partition 
+ls -la /dev/mapper/ | grep secure 
+vi /etc/crypttab 
+vi /etc/fstab 
+vi /etc/crypttab 
+dd if=/dev/urandom of=/root/my-luks-key bs=32 count=1
+cryptsetup luksAddKey /dev/sdc /root/my-luks-key 
+vi /etc/crypttab 
+cryptsetup luksDump /dev/sdc 
+cat /root/my-luks-key 
+history 
+ls -la 
+cd linux-ii-Nov/
+ls -la 
+history | awk '$1 > 339' | cut -c 8- > day2-history.txt 

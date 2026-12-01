@@ -1,2 +1,336 @@
- 
+cat /etc/ssh/sshd_config
+cat /etc/ssh/sshd_config > sshd.bak
+vi sshd.bak
+rm sshd.bak
+cat /etc/ssh/sshd_config 1> sshd.bak
+sort 0< ls -la
+sort 0< ls -la .
+sort 0< $(ls -la)
+cat sshd.bak
+cat sshd.bak | grep -v "#"
+cat sshd.bak | grep -v "#" | tr -d "\n"
+cat sshd.bak | grep -v "#" | tr -d "\n" | tee sshd.bak-bez-kom-1linia
+vi sshd.bak-bez-kom-1linia
+cat /etc/passwd | grep labuser
+grep labuser /etc/passwd
+grep -i "failed password" /var/log/secure
+less /var/log/secure
+grep -i "pam_unix" /var/log/secure
+grep -i "session opened for user" /var/log/secure
+grep -i -A 3 -B 1 "session opened for user" /var/log/secure
+grep -c -A 3 -B 1 "session opened for user" /var/log/secure
+grep -n -A 3 -B 1 "session opened for user" /var/log/secure
+grep -c -A 3 -B 1 "session opened for user" /var/log/secure
+grep -n -A 3 -B 1 "session opened for user" /var/log/secure -v "session closed"
+grep -n -A 3 -B 1 "session opened for user" -v "session closed" /var/log/secure
+grep -n "session opened for user" /var/log/secure
+grep -n "session opened for user" -v root /var/log/secure
+grep -R --include='*.conf' listen /etc/
+grep -R listen /etc/*.conf
+grep -R listen '/etc/*.conf'
+grep -e labuser -e student -e ktosinny /var/log/secure
+grep -e 49677 -e 49745 /var/log/secure
+grep -e 49677 -e 49745 /var/log/secure ; grep -E '49677|49745' /var/log/secure
+grep -e 49677 -e 49745 /var/log/secure ; echo "extended version" ; echo ; grep -E '49677|49745' /var/log/secure
+grep ^# /etc/ssh/sshd_config
+grep ^Permit /etc/ssh/sshd_config
+grep ^Port /etc/ssh/sshd_config
+vi /etc/ssh/sshd_config
+grep ^Include /etc/ssh/sshd_config
+grep 22$ /etc/ssh/sshd_config
+sed --help
+sed '5,10p' /etc/passwd
+sed -n '5,10p' /etc/passwd
+sed '/^#/d' /etc/ssh/sshd_config
+vi /etc/ssh/sshd_config
+cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+sed -i '/^#/d' /etc/ssh/sshd_config
+vi /etc/ssh/sshd_config
+mv /etc/ssh/sshd_config.bak /etc/ssh/sshd_config
+vi /etc/ssh/sshd_config
+grep 22 /etc/ssh/sshd_config
+sed 's/Port 22/Port 2222/gI' /etc/ssh/sshd_config
+vi /etc/ssh/sshd_config
+sed 's//etc//app/gI' /etc/ssh/sshd_config
+sed 's|/etc|/app|gI' /etc/ssh/sshd_config
+sed 's@/etc@/app@gI' /etc/ssh/sshd_config
+cp /etc/ssh/sshd_config test-sed
+vi test-sed
+sed 's/\b[0-9]\{2\}\b/dwucyfrowa liczba/g' test-sed
+sed 's/\b[0-9]\{2\}\b/&00/g' test-sed
+sed 's/\b[0-9]\{2\}\b/{&}/g' test-sed
+grep -n test-sed
+grep -n Port test-sed
+sed '10s/\b[0-9]\{2\}\b/{&}/g' test-sed
+ps -ef
+ps -ef | awk '{print $2}'
+ps -ef
+ps -ef | awk -F : '{print $2}'
+ps -ef | awk -F ":" '{print $2}'
+vi test-sed
+vi test-awk
+cat test-awk
+ls
+ls -la
+awk '{ print $0 }' test-awk
+awk '{ print $1 }' test-awk
+awk -F ; '{ print $1 }' test-awk
+awk -F ';' '{ print $1 }' test-awk
+awk -F ';' 'to jest { print $1 }' test-awk
+awk -F ';' '{ print test $1 }' test-awk
+awk -F ';' '{ print test,$1 }' test-awk
+awk -F ';' '{print "test"} { print $1 }' test-awk
+awk -F ';' { print "test"$1 }' test-awk
+awk -F ';' { print "test" $1 }' test-awk
+awk '/Cena/{print $0}' test-awk
+awk '/[mbcd]ash/{print $0}' test-awk
+grep -e ash test-awk
+sed '/[mbcd]ash/p/ test-awk
+sed '/[mbcd]ash/p/' test-awk
+sed '/[mbcd]ash/p' test-awk
+sed -n '/[mbcd]ash/p' test-awk
+grep -e ash test-awk
+awk '/[mbcd]ash/{print $0}' test-awk
+cat /etc/passwd|tail
+awk -F: '{print $1 $7}' /etc/passwd
+awk -F: '{print $1 " " $7}' /etc/passwd
+awk -F: '{print "login: " $1 ", shell " $7}' /etc/passwd
+awk -F: '$3 >= 1000 {print $1}' /etc/passwd
+vi test-awk
+awk '$1 ~ /^4/ {print $2}' test-awk
+awk '/^4/ {print $2}' test-awk
+vi test-awk
+awk -F '-' '$2 ~ /^4/ {print $3}' test-awk
+awk -F '-' {print $3}' test-aw
+awk -F '-' '{print $3}' test-awk
+vi test-awk
+awk -F '-' '{print $3}' test-awk
+awk -F '-' '$2 ~ /^4/ {print $3}' test-awk
+awk -F '-' '{print $2}' test-awk
+awk -F: '$7 ~ /nologin/ {print $1}'/etc/passwd
+awk -F: '$7 ~ /nologin$/ {print $1}'/etc/passwd
+awk -F: '$7 /nologin/ {print $1}'/etc/passwd
+grep nologin /etc/passwd
+grep nologin /etc/passwd | cut -F1 -d ":"
+grep nologin /etc/passwd | cut -f1 -d ":"
+tar -czvf etc-backup.tar.gz /etc
+ls -lah
+tar -cJvf etc-backup.tar.xz /etc
+tar -cjvf etc-backup.tar.bzip /etc
+tar --zstd -cvf etc-backup.tar.zst /etc
+df -h
+ls -lah
+tar --zstd -cvf etc-backup.tar.zst /etc
+rm etc-backup.tar.zst
+ls -lah
+tar -xvf etc-backup.tar.xz -C /tmp/restore-test
+mkdir /tmp/restore-test
+tar -xvf etc-backup.tar.xz -C /tmp/restore-test
+ls -la /tmp/restore-test/
+ls -la /tmp/restore-test/etc/
+gzip --help
+xz --help
+bzip2 --help
+cat > moj-heredoc <<EOF
+dsaudgsaudogas
+dsafhdofa
+fsadfsadfsd
+EOF
+cat > moj-plik2 <<MOJAFRAZA
+dusf safa
+fas dfsadf asd
+sadf asd
+sadfa s
+MOJAFRAZA
+git clone https://github.com/mariano-italiano/linux-ii-Nov.git
+git config --global credential.helper store
+vi linux-ii-Nov/day1-history.txt
+git status
+cd linux-ii-Nov/
+git status
+git add .
+git commit -m "add day1 history"
+git config --global user.email "my-email@com"
+git config --global user.name "Mariano Italiano"
+git commit -m "add day1 history"
+git push
+uptime
+cat /proc/cpuinfo | grep -i processo
+htop
+sleep 1h &
+htop
+top
+ps aufx
+ps -eo pid,user,%cpu,%mem,cmd
+ps -eo pid,user,%cpu,%mem,cmd --sort=-%mem
+ps -eo pid,user,%cpu,%mem,cmd --sort=-%mem | head
+ps -eo pid,user,%cpu,%mem,cmd --sort=-%cpu | head
+ps -eo pid,user,%cpu,%mem,cmd --sort=%cpu | head
+ps -eo pid,user,%cpu,%mem,cmd --sort=%cpu | tail
+free -h
+free -m
+cat /proc/cpuinfo
+cat /proc/meminfo
+vmstat 2 5
+free -h
+df -hT
+du -sh /tmp/restore-test/
+cd /tmp/restore-test/
+du -sh *
+cd /usr/
+cd /var/log
+du -sh *
+du -sh * | grep G
+du -sh * | grep M
+cd /boot/
+ls -la
+df -h
+iotop
+iostat
+dnf install iostat
+dnf provide iostat
+yum provides iostat
+yum provides sar
+yum provides systat
+dnf install iostat -y
+yum install iostat
+dnf clean all
+dnf repolist
+dnf install iostat
+iostat
+iostat -xz 3
+iotop
+htop
+lsblk
+lsblk -fp
+blkid
+ip -s link
+yum provides netstat
+dnf install nettools -y
+dnf install net-utils -y
+dnf install net-tool -y
+dnf install net-tools -y
+yum provides netstat
+netstat --help
+netstat -vatnulp
+ss -tulnp
+ss -tan state established
+ip route
+ip r s
+nstat
+ethtool -S
+ip a
+ethtool -S eth0
+ethtool --help
+ethtool --help | grep "-k"
+ethtool --help | grep crc
+ethtool --help | grep -i crc
+tcpdump -i eth0
+tcpdump -i eth0 tcp port 22
+tcpdump -i eth0 tcp port 80
+netstat -vatnulp
+tcpdump -i eth0 tcp port 3389
+tcpdump -i eth0 src linux-ii-server.ms-wbt-server
+ip a
+tcpdump -i eth0 dst 10.123.2.249
+tcpdump -i eth0 dst 10.123.2.249 tcp port 3389
+tcpdump -i eth0 dst 10.123.2.249
+tcpdump -i eth0 dst 10.123.2.249 & tcp port 3389
+tcpdump -i eth0 dst 10.123.2.249 and& tcp port 3389
+tcpdump -i eth0 dst 10.123.2.249 and tcp port 3389
+tcpdump -i eth0 dst 10.123.2.249 and tcp port 3389 -w traffic-eth0.pcap
+ls -la traffic-eth0.pcap
+ls -lka traffic-eth0.pcap
+ls -lha traffic-eth0.pcap
+dnf install wireshark -y
+mv traffic-eth0.pcap /tmp/
+ARCH=$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')
+echo $ARCH
+latest() { curl -s "https://api.github.com/repos/prometheus/$1/releases/latest" | grep -oP '"tag_name": "v\K[^"]+'; }
+latest node_exporter
+VER=1.13.1
+curl -sSLO "https://github.com/prometheus/node_exporter/releases/download/v1.13.1/node_exporter-${VER}.linux-${ARCH}.tar.gz"
+ls -la
+tar xvf node_exporter-1.13.1.linux-amd64.tar.gz
+install -o root -g root -m 0755 "node_exporter-1.13.1.linux-amd64/node_exporter" /usr/local/bin/
+which node_exporter
+install -o root -g root -m 0755 "node_exporter-1.13.1.linux-amd64/node_exporter" /usr/local/sbin/
+which node_exporter
+useradd --system --no-create-home --shell /sbin/nologin node_exporter
+vi /etc/systemd/system/node_exporter.service
+systemctl daemon-reload
+systemctl enable --now node_exporter.service
+systemctl status node_exporter.service
+curl http://localhost:9100/metrics
+history
+PROM_VER=$(latest prometheus); echo "prometheus ${PROM_VER}"
+curl -sSLO "https://github.com/prometheus/prometheus/releases/download/v${PROM_VER}/prometheus-${PROM_VER}.linux-${ARCH}.tar.gz"
+
+tar xvf prometheus-3.16.0.linux-amd64.tar.gz
+install -o root -g root -m 0755 "prometheus-${PROM_VER}.linux-${ARCH}/prometheus" "prometheus-${PROM_VER}.linux-${ARCH}/promtool" /usr/local/sbin/
+useradd --system --no-create-home --shell /sbin/nologin prometheus
+mkdir -p /etc/prometheus/rules /var/lib/prometheus
+vi /etc/prometheus/prometheus.yaml
+vi /etc/prometheus/rules/node_alerts.yml
+vi /etc/prometheus/prometheus.yaml
+chown -R prometheus:prometheus /etc/prometheus /var/lib/prometheus/
+prometheus /usr/local/sbin/promtool check config /etc/prometheus/prometheus.yaml
+ls -la /usr/local/sbin/promtool
+sudo -u prometheus /usr/local/sbin/promtool check config /etc/prometheus/prometheus.yaml
+vi /etc/systemd/system/prometheus.service
+systemctl daemon-reload
+systemctl enable --now prometheus.service
+systemctl status prometheus.service
+systemctl status cockpit
+systemctl status prometheus.service
+netstat -vatnulp | grep 9090
+netstat -vatnulp | grep 9000
+mv /etc/prometheus/prometheus.yaml /etc/prometheus/prometheus.yml
+systemctl restart prometheus.service
+systemctl status prometheus.service
+curl http://localhost:9090/-/ready
+vi /etc/yum.repos.d/grafana.repo
+dnf repolist
+dns install -y grafana
+dnf install -y grafana
+systemctl status grafana-server.service
+vi /etc/grafana/provisioning/datasources/prometheus.yml
+vi /etc/grafana/provisioning/dashboards/default.yml
+mkdir -p /var/lib/grafana/dashboards
+cd /var/lib/grafana/dashboards/
+vi /tmp/1860.json
+cat /tmp/1860.json | grep DS_
+cat /tmp/1860.json | grep -i DS_
+sed 's/${ds_prometheus}/prometheus/g' /tmp/1860.json | tee node-exporter-full.json
+ls -la
+vi node-exporter-full.json
+chown -R grafana:grafana /var/lib/grafana/dashboards/
+systemctl enable --now grafana-server.service
+vi /tmp/1860.json /var/lib/grafana/dashboards/node-exporter-full.json
+mv /tmp/1860.json /var/lib/grafana/dashboards/node-exporter-full.json
+vi /etc/prometheus/prometheus.yml
+systemctl restart prometheus.service
+vi /etc/prometheus/prometheus.yml
+curl http://localhost:9090/api/v1/targets
+curl http://localhost:9090/api/v1/targets | jq
+sar -a
+sar -A
+vi /etc/cron.d/0hourly
+find / -name sysstat
+vi /etc/sysconfig/sysstat
+ls -la /var/log/sa
+sar -q
+iostat
+systemctl status tuned
+tuned-adm list
+tuned-adm profile powersave
+tuned-adm profile_info powersave
+tuned-adm profile_info network-throughput
+tuned-adm list
+tuned-adm profile virtual-host
+tuned-adm recommend
+tuned-adm list
+tuned-adm profile virtual-guest
+tuned-adm list
+tuned-adm recommend 
 

@@ -1,0 +1,13 @@
+[Unit]
+Description=My test webserver web1 running on docker
+After=network.target
+Wants=docker.service
+
+[Service]
+ExecStart=/bin/docker start -a webserver
+ExecStop=/bin/docker stop -t 2 webserver
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=default.target

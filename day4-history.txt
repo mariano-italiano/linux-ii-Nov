@@ -1,0 +1,228 @@
+dnf install openldap-servers openldap-clients -y 
+systemctl status slap
+systemctl status slapd
+systemctl start slapd
+systemctl status slapd
+netstat -vatnlup 
+slappasswd 
+cd linux-ii-Nov/
+mkdir ldap
+cd ldap
+vi adminpw.ldif 
+ldapadd --help 
+ldapadd -Y EXTERNAL -H ldapi:/// -f adminpw.ldif 
+ls -la /etc/openldap/schema/
+ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/cosine.ldif 
+ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/nis.ldif 
+ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/inetorgperson.ldif 
+vi ldapdomain.ldif
+ldapadd -Y EXTERNAL -H ldapi:/// -f ldapdomain.ldif 
+vi domaintree.ldif
+vi ldapdomain.ldif
+vi domaintree.ldif
+ldapadd -x -D cn=Manager,dc=lab,dc=local -W -f domaintree.ldif 
+vi ldapdomain.ldif 
+passwd marian 
+passwd zdzichu 
+passwd szefuncio 
+rpm -qa| grep perl
+dnf install perl 
+yum provides migrationtools
+wget https://rpmfind.net/linux/centos/7.9.2009/os/x86_64/Packages/migrationtools-47-15.el7.noarch.rpm 
+wget http://mirror.centos.org/altarch/7/os/aarch64/Packages/migrationtools-47-15.el7.noarch.rpm 
+wget https://www.rpmfind.net/linux/RPM/fedora/devel/rawhide/x86_64/m/migrationtools-47-40.fc45.noarch.html
+ls -la 
+rm migrationtools-47-40.fc45.noarch.html 
+wget https://download.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/source/tree/Packages/m/migrationtools-47-40.fc45.src.rpm
+ls -la 
+rpm -ivh migrationtools-47-40.fc45.src.rpm 
+find / -name migrationtools
+cd /usr/share/migrationtools
+rpm -qa | grep migration
+wget https://www.rpmfind.net/linux/fedora/linux/development/rawhide/Everything/x86_64/os/Packages/m/migrationtools-47-40.fc45.noarch.rpm 
+ls -la 
+rm migrationtools-47-40.fc45.src.rpm 
+rpm -ivh migrationtools-47-40.fc45.noarch.rpm 
+cd /usr/share/migrationtools
+ls -la
+cat /etc/passwd | grep -e zdzi -e marian
+cat /etc/passwd | grep -e zdzi -e marian > passwd
+cat /etc/group | grep -e zdzi -e maria
+cat /etc/group | grep -e zdzi -e maria|head -2
+cat /etc/group | grep -e zdzi -e maria|head -2 > groups
+ls -la 
+mv groups /root/linux-ii-Nov/ 
+mv passwd /root/linux-ii-Nov/
+ls -la 
+ls -la /root/linux-ii-Nov/
+./migrate_group.pl /root/linux-ii-Nov/groups /root/linux-ii-Nov/groups.ldif 
+./migrate_passwd.pl /root/linux-ii-Nov/passwd /root/linux-ii-Nov/passwd.ldif 
+cd 
+cd linux-ii-Nov/
+ls -al 
+ls -al *.ldif
+vi groups
+vi groups.ldif 
+vi passwd.ldif 
+vi groups.ldif 
+ldapadd -x -D cn=Manager,dc=lab,dc=local -W -f groups.ldif 
+ldapadd -x -D cn=Manager,dc=lab,dc=local -W -f passwd.ldif 
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost 
+ldapsearch -x -b ou=Groups,dc=lab,dc=local -H ldap://localhost 
+ldapsearch -x -b ou=Groups,dc=lab,dc=local -H ldap://localhost "objectclass=account"
+ldapsearch -x -b ou=Groups,dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W  "objectclass=account"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W  "objectclass=account"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W  "objectclass=account cn homeDirectory"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W  "objectclass=account" cn homeDirectory
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W  "uid=z*" cn loginShell 
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W  "cn=Manager"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W  "objectclass=organizationalUnit"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W (&(objectClass=organizationalUnit)(ou=Users))
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W "(&(objectClass=organizationalUnit)(ou=Users))"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W "(|(objectClass=account)(ou=Users))"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W "uid=Manager"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W "cn:caseExactMatch:=Manager"
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W "cn:caseExactMatch:=manager"
+vi zdzichu_update.ldif
+ldapmodify -x -D cn=Manager,dc=lab,dc=local -W -f zdzichu_update.ldif 
+ldapsearch -x -b dc=lab,dc=local -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W "uid=zdzichu"
+ip a
+systemctl status firewalld.service 
+systemctl stop firewalld.service 
+ldapwhoami -x -H ldap://localhost -D cn=Manager,dc=lab,dc=local -W 
+ldapwhoami -x -H ldap://localhost -D uid=marian,ou=Users,dc=lab,dc=local -W 
+ls -la 
+ip a
+ipactl status
+ipa user-find
+ 
+ps -ef 
+ps --help 
+man ps 
+ps -efd
+ps -ef |tail 
+ps -ely | tail 
+ps -efL 
+ps -edf |tail 
+ps -edf 
+ps aux 
+man ps 
+ps aux
+ps -ef
+ps aux| head
+man ulimit 
+ulimit -Sa 
+ulimit -Ha 
+ps -ef
+ps aux
+ps -edf
+ps -edf|head
+ps -elf|head
+ps -elf
+ps -elf | awk '$8 > 0'
+ps -elf | awk '$8 < 0'
+vi my-script.sh
+for i in 1 10; do echo "iterujemy po raz $i" >> /tmp/test.log; sleep 10 ; done 
+cat /tmp/test.log
+for i in 1..10 ; do echo $i; done
+for i in `1..10` ; do echo $i; done
+for i in `seq 1 10` ; do echo $i; done
+vi my-script.sh
+chmod +x my-script.sh 
+nice -n -10 ./my-script.sh 
+nice -n -10 ./my-script.sh & 
+ps -elf|grep -i my-script
+vi my-script.sh
+nice -n -10 ./my-script.sh 
+nice -n -10 ./my-script.sh & 
+ps -elf|grep -i my-script
+renice -30 102970 
+ps -elf|grep -i my-script
+renice +30 102970 
+kill -l
+kill -9 102970 
+ps -elf|grep -i my-script
+nice -n -10 ./my-script.sh & 
+kill 103069 
+ps -elf|grep -i my-script
+ps -ef | grep ssh
+ps -ef | grep ssh | grep -v root
+ps -ef | grep ssh
+kill -19 103127 
+kill -18 103127 
+bleblebel
+cd /proc/
+ls
+touch plik1
+sysctl -a 
+sysctl -a | grep ipv4_forward
+sysctl -a | grep -i ipv4_forward
+sysctl -a | grep -i forward
+sysctl -a | grep -e ipv4.ip_forward -e vm.swap
+ls -al /proc/sys/vm 
+cat /proc/sys/vm/swappiness 
+sysctl -a | grep -e ipv4.ip_forward -e vm.swap
+cat /proc/sys/net/ipv4/ip_forward
+echo "40" > /proc/sys/vm/swappiness
+sysctl -a | grep -e ipv4.ip_forward -e vm.swap
+vi /etc/sysctl.conf 
+sysctl --system 
+sysctl -a | grep -e ipv4.ip_forward -e vm.swap
+sysctl -p 
+sysctl -a | grep -e ipv4.ip_forward -e vm.swap
+sysctl -a | grep -e shm
+sysctl -a | grep -e huge
+sysctl -a | grep -e icmp
+ip a
+sysctl -a | grep -e icmp
+echo "1" > /proc/sys/net/ipv4/icmp_echo_ignore_all 
+echo "0" > /proc/sys/net/ipv4/icmp_echo_ignore_all 
+echo "1" > /proc/sys/net/ipv4/icmp_echo_ignore_all 
+lsmod | grep dm
+lsmod
+lsmod | wc -l
+ls -la /lib/modules/5.14.0-687.61.1.el9_8.x86_64/kernel/net/ipv4/
+find /lib/modules/5.14.0-687.61.1.el9_8.x86_64 -type f -name '*.ko*' 
+find /lib/modules/5.14.0-687.61.1.el9_8.x86_64 -type f -name '*.ko*'  | vmxnet
+find /lib/modules/5.14.0-687.61.1.el9_8.x86_64 -type f -name '*.ko*'  | grep -i vmxnet
+lsmod | grep vmxnet3
+modprobe vmxnet3
+lsmod | grep vmxnet3
+modprobe --help 
+modprobe -r vmxnet3
+lsmod | grep vmxnet3
+modprobe -r dm_crypt
+lsmod | grep dm
+modinfo e1000 
+cd
+ls -la /run/log/journal/
+ls -la /var/log/journal/
+systemd-analyze 
+systemd-analyze blame 
+systemd-analyze 
+journalctl -u crond
+uptime
+journalctl -b
+journalctl -p err 
+journalctl -u crond
+wchih crond
+wchih chronyd
+which chrony
+which chronyd
+journalctl -u /sbin/chronyd 
+which sshd
+journalctl -u /sbin/sshd 
+journalctl -u sshd
+journalctl --since today
+journalctl --since -15min
+journalctl -u sshd -o verbose
+journalctl -u sshd --since today MESSAGE="Server listening on 0.0.0.0 port 22."
+journalctl -u sshd MESSAGE="Server listening on 0.0.0.0 port 22." 
+journalctl -p err -u sssd
+journalctl -u sssd 
+journalctl -u slapd
+vi /etc/systemd/journald.conf 
+vi /etc/fstab 
+history
+cd linux-ii-Nov/
+history | awk '$1 > 998' | cut -c 8- > day4-history.txt

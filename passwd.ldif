@@ -1,0 +1,35 @@
+dn: uid=marian,ou=Users,dc=lab,dc=local
+uid: marian
+cn: marian
+objectClass: account
+objectClass: posixAccount
+objectClass: top
+objectClass: shadowAccount
+userPassword: {crypt}$6$rounds=100000$K0M88fByFsHUzryF$v9tVp43E.UMt3kUmkiCv3gzcddXHC3z/66AYq8bkUccMG330dUKaQfGpTcoRvNSrt8ciQZ7lO82EIafTvGZcR0
+shadowLastChange: 20790
+shadowMin: 5
+shadowMax: 10
+shadowWarning: 3
+shadowInactive: 14
+shadowExpire: 20809
+loginShell: /bin/bash
+uidNumber: 100001
+gidNumber: 100001
+homeDirectory: /home/marian
+
+dn: uid=zdzichu,ou=Users,dc=lab,dc=local
+uid: zdzichu
+cn: zdzichu
+objectClass: account
+objectClass: posixAccount
+objectClass: top
+objectClass: shadowAccount
+userPassword: {crypt}$6$rounds=100000$FCrLYprHeAREcQOJ$i2EP1eY.At66BihJvfjVP6GSTFAEro77WvzxnTh9CbALDDHSy71/sEko1oWFlayPc6TXec7lIMXko3A2x69Eg.
+shadowLastChange: 20790
+shadowMax: 99999
+shadowWarning: 7
+loginShell: /bin/bash
+uidNumber: 100002
+gidNumber: 100002
+homeDirectory: /home/zdzichu
+

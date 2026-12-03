@@ -1,0 +1,14 @@
+dn: cn=marian,ou=Groups,dc=lab,dc=local
+objectClass: posixGroup
+objectClass: top
+cn: marian
+userPassword: {crypt}x
+gidNumber: 100001
+
+dn: cn=zdzichu,ou=Groups,dc=lab,dc=local
+objectClass: posixGroup
+objectClass: top
+cn: zdzichu
+userPassword: {crypt}x
+gidNumber: 100002
+

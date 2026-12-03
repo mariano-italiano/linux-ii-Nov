@@ -1,0 +1,24 @@
+# Utworzenie głónej oraganizacji dla LDAPa
+# olcSuffix musi pasować do wcześniejszego zdefiniowanego obiektu (w ldapdomain.ldif) 
+dn: dc=lab,dc=local
+objectClass: top
+objectClass: dcObject
+objectclass: organization
+o: Server Lab
+dc: lab
+
+# Stworzenie roli Managera
+dn: cn=Manager,dc=lab,dc=local
+objectClass: organizationalRole
+cn: Manager
+description: Directory Manager Role LDAP Administrator
+
+# Stworzenie OU Users
+dn: ou=Users,dc=lab,dc=local
+objectClass: organizationalUnit
+ou: Users
+
+# Stworzenie OU Groups
+dn: ou=Groups,dc=lab,dc=local
+objectClass: organizationalUnit
+ou: Groups

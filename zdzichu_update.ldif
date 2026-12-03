@@ -1,0 +1,5 @@
+# Zmiana homeDirectory dla usera ldap zdzichu
+dn: uid=zdzichu,ou=Users,dc=lab,dc=local
+changetype: modify
+replace: homeDirectory
+homeDirectory: /home/zdzichu2

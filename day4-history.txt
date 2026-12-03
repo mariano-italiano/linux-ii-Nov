@@ -226,3 +226,19 @@ vi /etc/fstab
 history
 cd linux-ii-Nov/
 history | awk '$1 > 998' | cut -c 8- > day4-history.txt
+nmcli connection show
+ip a s
+nmcli connection show
+nmcli device show
+nmcli device status
+cat /etc/hosts
+nmcli connection add con-name dmz ifname eth0 type ethernet ip4 10.123.7.29/24 gw4 10.123.7.1
+sudo nmcli connection add con-name dmz ifname eth0 type ethernet ip4 10.123.7.29/24 gw4 10.123.7.1
+nmcli connection show
+nmcli connection modify dmz ipv4.method manual
+sudo nmcli connection modify dmz ipv4.method manual
+sudo nmcli connection modify dmz ipv4.dns 8.8.8.8
+nmcli connection show dmz
+nmcli connection edit dmz
+sudo nmcli connection edit dmz
+nmcli connection show dmz

@@ -108,3 +108,179 @@ journalctl -k
 journalctl -k |grep DPORT=22
 journalctl -k
 journalctl -k |grep DPT=22
+
+firewall-cmd --list-all
+firewall-cmd --state
+systemctl status firewalld.service
+firewall-cmd --get-default-zone
+firewall-cmd --get-zones
+firewall-cmd --list-all --zone=dmz
+firewall-cmd --list-all --zone=work
+firewall-cmd --list-all --zone=home
+firewall-cmd --reload
+firewall-cmd --list-all
+cd /usr/lib/firewalld/
+ls -la
+cd zones
+ls -la
+vi work.xml
+cp work.xml marcin-zone.xml
+vi marcin-zone.xml
+firewall-cmd --reload
+firewall-cmd --get-zones
+firewall-cmd --zone marcin-zone --list-all
+firewall-cmd --zone marcin-zone --add-service=redis
+firewall-cmd --zone marcin-zone --add-service=https
+firewall-cmd --get-zones
+firewall-cmd --zone marcin-zone --list-all
+firewall-cmd --reload
+firewall-cmd --zone marcin-zone --list-all
+firewall-cmd --zone marcin-zone --add-service=https --permanent
+firewall-cmd --zone marcin-zone --add-service=redis --permanent
+firewall-cmd --reload
+firewall-cmd --zone marcin-zone --list-all
+firewall-cmd --zone marcin-zone --add-port=30080/tcp --permanent
+firewall-cmd --reload
+firewall-cmd --zone marcin-zone --list-all
+firewall-cmd --zone marcin-zone --add-port=30443/tcp --permanent
+firewall-cmd --zone marcin-zone --list-all
+firewall-cmd --reload
+firewall-cmd --zone marcin-zone --list-all
+cd ../services/
+vi freeipa-4.xml
+cat ldap.xml
+cat ldaps.xml
+cat kerberos.xml
+cat kpasswd.xml
+cat /etc/services |grep nfs
+cat /etc/services |grep -e nfs -e rpc
+cat /etc/services |wc  -l
+cat /etc/services |grep http
+cat /etc/services |grep samba
+cat /etc/services |grep -i smb
+firewall-cmd --new-service=my-second-service --set-description="My 2nd servcie"
+firewall-cmd --new-service=my-second-service --set-description="My 2nd servcie" --permanent
+ls -la |grep my-sec
+firewall-cmd --reload
+ls -la |grep my-sec
+ls -la
+ls -latr
+cd
+cd /etc/firewalld/services/
+ls -la
+cat my-second-service.xml
+firewall-cmd --service=my-second-service --add-port=12345/tcp --permanent
+firewall-cmd --service=my-second-service --add-service=https --permanent
+firewall-cmd --service=my-second-service --add-protocol=icmp --permanent
+firewall-cmd --service=my-second-service --add-source-port=80/tcp --permanent
+cat my-second-service.xml
+firewall-cmd --reload
+cat my-second-service.xml
+firewall-cmd --info-service=my-second-service
+iptables -L -v -n
+dnf install nfs-utils
+systemctl status nfs-server
+systemctl start nfs-server
+systemctl status nfs-server
+dnf install net-tools
+netstat -vatnulp | grep 2049
+vi /etc/exports
+ip a
+vi /etc/exports
+exportfs -rav
+mkdir -p /srv/nfs-share/{prod,dev}
+exportfs -rav
+showmount -e localhost
+systemctl status firewalld.service
+firewall-cmd --permanent --add-service=nfs
+firewall-cmd  --reload
+firewall-cmd --permanent --add-service=mountd
+firewall-cmd  --reload
+firewall-cmd --permanent --add-service=rpc-bind
+firewall-cmd  --reload
+id labuser
+chgrp labuser /srv/nfs-share/dev/
+chgrp labuser /srv/nfs-share/prod
+vi /etc/exports
+chmod 770 /srv/nfs-share/dev/
+chmod 740 /srv/nfs-share/prod
+ls -la /srv/nfs-share
+exportfs -rav
+useradd -u 1001 -g 1001 testuser
+useradd -u 1002 -g 1002 testuser
+grouadd -g 1001 testuser
+groupadd -g 1001 testuser
+useradd -u 1001 -g 1001 testuser
+chown testuser /srv/nfs-share/dev/
+ls -al /srv/nfs-share/
+id testuser
+chmod 750 /srv/nfs-share/prod
+ls -al /srv/nfs-share/
+dnf install samba samba-common samba-client -y
+smbclient -L
+systemctl status smb.service
+ls -la /srv/
+mkdir /srv/samba/public -p
+mkdir /srv/samba/devops
+ls -la /srv/samba/
+vi /etc/samba/smb.conf
+ls -la /var/lib/samba/private/
+vi /etc/samba/smb.conf
+testparm
+testparm -s
+smbpasswd -a karol
+useradd karol
+groupadd devops
+usermod -aG devops karol
+smbpasswd -a karol
+useradd asia
+smbpasswd -a asia
+firewall-cmd --add-service=samba --permanent
+firewall-cmd --reload
+firewall-cmd --list-all
+systemctl restart smb
+systemctl status smb
+ip a
+smbclient -L 10.123.7.43 -U karol
+smbclient -L 10.123.7.43 -U asia
+ls -la /srv/samba/devops/
+chgrp devops /srv/samba/devops/
+chmod 2770 /srv/samba/devops/
+ls -la /srv/samba/
+id karol
+vi /etc/samba/smb.conf
+systemctl restart smb
+geten
+getenforce
+su - karol
+vi /etc/samba/smb.conf
+systemctl restart smb
+systemctl stop firewalld.service
+cd
+ls -la /srv/samba/
+ls -la /srv/samba/devops/
+cat /etc/group
+q
+chown labuser /srv/samba/devops/
+ls -la/srv/samba/
+ls -la /srv/samba/
+vi /etc/samba/smb.conf
+systemctl restart smb
+smbpasswd -a labuser
+pdbedit -L
+mkdir /devops
+chmod 2700 /devops
+chgrp devops /devops
+chown labuser /devops
+vi /etc/samba/smb.conf
+ls -la /dev
+ls -la /devops/
+chmod 2770 /devops/
+ls -la /devops/
+systemctl restart smb
+touch /devops/newDevops
+pdbedit -L
+vi /etc/samba/smb.conf
+ls -lZa /etc/samba/smb.conf
+ps -Zef
+id -Z

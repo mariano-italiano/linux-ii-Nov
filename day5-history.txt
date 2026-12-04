@@ -1,0 +1,110 @@
+netstat -vtanulp
+systemctl status firewalld.service
+firewall-cmd --permanent --add-service=freeipa-4
+firewall-cmd --permanent --add-service=dns
+firewall-cmd --reload
+iptables -L -v -n
+systemctl status firewalld.service
+systemctl stop firewalld.service
+systemctl disbale firewalld.service
+systemctl disable firewalld.service
+systemctl status firewalld.service
+iptables -L -v -n
+dnf install iptables-services iptables-utils
+systemctl status iptables.service
+systemctl start iptables.service
+systemctl status iptables.service
+iptables -L -v -n
+systemctl isolate graphical.target
+iptables -L -v -n
+systemctl start iptables.service
+iptables -L -v -n
+iptables -F
+iptables -L -v -n
+iptables -P INPUT DROP
+iptables -L -v -n
+ping wp.pl
+iptables -I OUTPUT 2 -p udp --dport 53 -j ACCEPT
+ping wp.pl
+iptables -I OUTPUT 2 -p tcp --dport 53 -j ACCEPT
+ping wp.pl
+iptables -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
+ping wp.pl
+nslookup wp.pl
+iptables -L -v -n
+iptables-save > /etc/sysconfig/iptables
+vi /etc/sysconfig/iptables
+iptables -L -v -n
+iptables-restore < /etc/sysconfig/iptables
+iptables -L -v -n
+ping wp.pl
+nslookup wp.pl
+iptables -A INPUT -p udp --dport 53 -j ACCEPT
+nslookup wp.pl
+iptables -L -v -n
+iptables -A INPUT -p tcp --dport 53 -j ACCEPT
+nslookup wp.pl
+iptables -I INPUT 2 -p icmp -j ACCEPT
+iptables -I OUTPUT 2 -p icmp -j ACCEPT
+nslookup wp.pl
+ping wp.pl
+iptables -I INPUT 1 -i lo -j ACCEPT
+iptables -I OUTPUT 1 -o lo -j ACCEPT
+iptables -L -v -n
+nslookup wp.pl
+journalctl -k
+cat /var/log/messages |grep -i iptables
+iptables-save > /etc/sysconfig/iptables
+vi /etc/sysconfig/iptables
+iptables-restore < /etc/sysconfig/iptables
+nslookup wp.pl
+cat /etc/resolv.conf
+vi /etc/resolv.conf
+nslookup wp.pl
+vi /etc/sysconfig/iptables
+iptables-restore < /etc/sysconfig/iptables
+nslookup wp.pl
+iptables -A INPUT -j LOG
+iptables -A OUTPUT -j LOG
+iptables -L -v -b
+iptables -L -v -n
+ping wp.pl
+vi /etc/sysconfig/iptables
+iptables-restore < /etc/sysconfig/iptables
+ping wp.pl
+vi /etc/sysconfig/iptables
+iptables -A OUTPUT -p tcp --dport 443 -j ACCEPT
+iptables -L -v -n
+netstat -vatnulp
+dnf install httpd
+systemctl status httpd
+dnf install nginx
+systemctl status nginx
+systemctl start nginx.service
+systemctl status nginx
+netstat -vatnulp
+ssh 192.168.1.128
+ssh -p 65043 labuser@linux-ii-test.sadmin.cloud
+iptables -L -v -n
+iptables -A OUTPUT -p tcp --dport 65043 -j ACCEPT
+ssh -p 65043 labuser@linux-ii-test.sadmin.cloud
+iptables -L -v -n
+iptables -A INPUT -j ACCEPT LOG
+iptables -A INPUT -j ACCEPT -J LOG
+iptables -A INPUT -j ACCEPT -j LOG
+iptables -A INPUT -j LOG
+iptables -L -v -n
+iptables -A OUTPUT -j LOG
+ssh -p 65029 labuser@linux-ii-test.sadmin.cloud
+journalctl -k
+iptables -A OUTPUT -p tcp --dport 22 -j LOG
+iptables -L -v -n
+iptables-save > /etc/sysconfig/iptables
+vi /etc/sysconfig/iptables
+iptables-restore < /etc/sysconfig/iptables
+iptables -L -v -n
+ssh labuser@linux-ii-test.sadmin.cloud
+journalctl -k
+journalctl -k |grep DPORT=22
+journalctl -k
+journalctl -k |grep DPT=22
